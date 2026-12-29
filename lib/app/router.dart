@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/splash_screen.dart';
 import '../features/home/presentation/app_shell.dart';
+import '../features/auth/presentation/setup_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   StatefulShellBranch tab(String path, String title) => StatefulShellBranch(
@@ -22,6 +23,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/sign-in', builder: (_, _) => const SignInScreen()),
+      GoRoute(path: '/setup', builder: (_, _) => const SetupScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [
